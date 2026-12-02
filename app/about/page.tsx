@@ -58,12 +58,12 @@ export default function About() {
       <Header />
       <main>
         <section className="hero-image-waiting min-h-[570px] md:min-h-[720px]">
-          <div className="mx-auto flex min-h-[570px] max-w-7xl flex-col items-start px-5 pb-20 pt-20 text-white md:min-h-[720px] md:px-12 md:pb-28 md:pt-28">
-            <h1 className="max-w-3xl text-3xl font-semibold leading-tight md:text-[42px]">Locally owned, built on trust & experience</h1>
+          <div className="mx-auto flex min-h-[570px] max-w-7xl flex-col items-start px-5 pb-[10px] pt-20 text-white md:min-h-[720px] md:px-12 md:pb-[10px] md:pt-20">
+            <h1 className="max-w-3xl text-3xl font-semibold leading-tight md:text-[42px]">Who We Are?</h1>
             <p className="mt-6 max-w-5xl text-justify text-base leading-7 text-white/90 md:text-lg">
               Omkar Electricals is a Government-Licensed Electrical Contractor providing reliable and professional electrical solutions across Maharashtra. With over two decades of experience, we specialize in electrical installation, wiring, cable laying, maintenance, testing, commissioning, and turnkey electrical projects for residential, commercial, industrial, institutional, and government sectors. Our experienced team combines technical expertise, quality workmanship, and safety-focused practices to deliver dependable solutions tailored to every project&apos;s requirements.
             </p>
-            <Link href="/team" className="corporate-button corporate-button-green mt-16 min-w-52 text-center !font-medium !normal-case !text-base md:mt-28">Meet our team</Link>
+            <Link href="/team" className="corporate-button corporate-button-green mt-16 min-w-52 text-center !font-medium !normal-case !text-base md:mt-28">Meet Our Team</Link>
           </div>
         </section>
 
@@ -78,13 +78,13 @@ export default function About() {
         </section>
 
         <section className="bg-[#f8f8f8] px-5 py-8 md:px-8 md:py-12">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
             {highlights.map((item) => (
-              <article key={item.title} className="corporate-card grid grid-cols-1 overflow-hidden p-4 sm:grid-cols-[minmax(135px,0.9fr)_1.1fr] sm:p-5">
-                <img src={item.image} alt="" className="h-52 w-full rounded-md object-cover sm:h-full sm:min-h-44" />
-                <div className="px-0 py-5 sm:pl-5 sm:py-2">
-                  <h3 className="section-title-green text-lg !font-semibold leading-6">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
+              <article key={item.title} className="corporate-card overflow-hidden">
+                <img src={item.image} alt="" className="aspect-[9/7] w-full object-cover" />
+                <div className="p-6">
+                  <h3 className="text-lg font-semibold leading-7 text-slate-950">{item.title}</h3>
+                  <p className="mt-4 text-base leading-7 text-slate-600">{item.text}</p>
                   <Link href={item.href} className="mt-4 inline-block font-bold normal-case tracking-wide text-slate-800 underline decoration-[#8bc34a] underline-offset-4">{item.link}</Link>
                 </div>
               </article>
