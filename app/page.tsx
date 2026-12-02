@@ -4,25 +4,19 @@ import { Footer } from '@/components/footer'
 
 const services = [
   {
-    title: 'Commercial solutions',
-    description: 'Electrical services for commercial buildings, industrial facilities, institutions and government.',
-    image: '/electrical-inspection.png',
-    link: '/services/commercial-installation',
-    linkText: 'Commercial work',
-  },
-  {
-    title: 'Emergency response',
-    description: 'Responsive electrical support to help diagnose faults and get essential systems running.',
-    image: '/circuit-breaker-install.png',
-    link: '/contact',
-    linkText: 'Contact us',
-  },
-  {
-    title: 'Qualified electricians',
-    description: 'Government-licensed electrical contractors delivering safe, dependable work across every project.',
+    title: 'Electrical Panel Installation',
+    description: 'Professional installation and maintenance of electrical distribution panels',
     image: '/electrical-panel-work.png',
-    link: '/services/residential-wiring',
-    linkText: 'Residential work',
+  },
+  {
+    title: 'Circuit Breaker Installation',
+    description: 'Expert circuit breaker and safety switch installation and maintenance',
+    image: '/circuit-breaker-install.png',
+  },
+  {
+    title: 'Inspection & Compliance',
+    description: 'Comprehensive electrical system inspection and compliance verification',
+    image: '/electrical-inspection.png',
   },
 ]
 
@@ -65,17 +59,19 @@ export default function Home() {
         </section>
 
         <section className="bg-[#f7f7f7] px-5 py-10 md:px-8 md:py-16">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
             {services.map((service) => (
-              <article key={service.title} className="corporate-card grid grid-cols-1 overflow-hidden p-4 sm:grid-cols-[minmax(130px,0.9fr)_1.1fr] sm:p-5">
-                <img src={service.image} alt="" className="h-52 w-full rounded-md object-cover sm:h-full sm:min-h-44" />
-                <div className="flex flex-col items-start px-0 py-5 sm:pl-5 sm:pr-1 sm:py-2">
-                  <h3 className="section-title-green text-lg !font-semibold leading-6">{service.title}</h3>
-                  <p className="mt-3 text-left text-sm leading-6 text-slate-600">{service.description}</p>
-                  <Link href={service.link} className="mt-4 font-bold uppercase tracking-wide text-slate-800 underline decoration-[#8bc34a] underline-offset-4">{service.linkText}</Link>
+              <article key={service.title} className="corporate-card overflow-hidden">
+                <img src={service.image} alt="" className="aspect-[9/7] w-full object-cover" />
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold leading-7 text-slate-950">{service.title}</h3>
+                  <p className="mt-4 text-base leading-7 text-slate-600">{service.description}</p>
                 </div>
               </article>
             ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <Link href="/services" className="corporate-button corporate-button-green inline-flex text-center">Explore our Services</Link>
           </div>
           <div className="mx-auto mt-12 max-w-7xl border-t border-slate-400/70" />
         </section>
