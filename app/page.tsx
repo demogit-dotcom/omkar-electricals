@@ -98,7 +98,7 @@ export default function Home() {
                 <div key={item.icon} className="flex flex-col items-center gap-3">
                   <span className="flex size-14 items-center justify-center rounded-full border-2 border-[#8bc34a] text-lg font-bold text-[#7eae41]">{item.icon}</span>
                   <h3 className="font-bold text-slate-800">{item.title}</h3>
-                  <p className="max-w-xs text-base leading-6 text-slate-800">{item.text}</p>
+                  <p className="max-w-xs text-base leading-6 text-slate-600">{item.text}</p>
                 </div>
               ))}
             </div>
