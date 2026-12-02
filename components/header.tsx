@@ -61,7 +61,7 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <Link href="/contact" className="corporate-button corporate-button-green !text-base !font-normal !normal-case">
+          <Link href="/contact" className="corporate-button corporate-button-green !px-4 !py-2.5 !text-base !font-normal !normal-case">
             Contact us today
           </Link>
         </div>
