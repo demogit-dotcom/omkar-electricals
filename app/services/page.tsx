@@ -19,7 +19,7 @@ export default function Services() {
         <section className="service-detail-hero" style={{ backgroundImage: 'linear-gradient(90deg, rgb(18 19 35 / 78%), rgb(18 19 35 / 36%)), url("/contractor-working.jpeg")' }}>
           <div className="mx-auto flex min-h-[310px] max-w-7xl flex-col items-start justify-center px-5 py-14 text-white md:px-10">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-white/80">Omkar Electricals · Maharashtra</p>
-            <h1 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">Electrical services built around your needs</h1>
+            <h1 className="max-w-4xl text-3xl font-semibold leading-tight md:text-[44px]">Electrical services built around your needs</h1>
             <p className="mt-4 max-w-3xl text-base leading-7 text-white/90 md:text-lg">Reliable electrical contracting for homes, businesses, industrial facilities and infrastructure projects.</p>
             <Link href="/contact" className="service-green-button mt-6">Get in touch</Link>
           </div>
@@ -50,7 +50,7 @@ export default function Services() {
               <h2 className="text-2xl font-semibold md:text-3xl">Ready to discuss your project?</h2>
               <p className="mt-3 max-w-3xl text-white/85">Get practical advice and a tailored quote from our electrical team.</p>
             </div>
-            <Link href="/contact" className="service-green-button w-fit">Request a quote</Link>
+            <Link href="/contact" className="service-green-button w-fit !font-medium !normal-case !text-base">Request a Quote</Link>
           </div>
         </section>
       </main>
