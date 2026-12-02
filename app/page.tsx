@@ -4,25 +4,19 @@ import { Footer } from '@/components/footer'
 
 const services = [
   {
-    title: 'Commercial solutions',
-    description: 'Electrical services for commercial buildings, industrial facilities, institutions and government.',
-    image: '/electrical-inspection.png',
-    link: '/services/commercial-installation',
-    linkText: 'Commercial work',
-  },
-  {
-    title: 'Emergency response',
-    description: 'Responsive electrical support to help diagnose faults and get essential systems running.',
-    image: '/circuit-breaker-install.png',
-    link: '/contact',
-    linkText: 'Contact us',
-  },
-  {
-    title: 'Qualified electricians',
-    description: 'Government-licensed electrical contractors delivering safe, dependable work across every project.',
+    title: 'Electrical Panel Installation',
+    description: 'Professional installation and maintenance of electrical distribution panels',
     image: '/electrical-panel-work.png',
-    link: '/services/residential-wiring',
-    linkText: 'Residential work',
+  },
+  {
+    title: 'Circuit Breaker Installation',
+    description: 'Expert circuit breaker and safety switch installation and maintenance',
+    image: '/circuit-breaker-install.png',
+  },
+  {
+    title: 'Inspection & Compliance',
+    description: 'Comprehensive electrical system inspection and compliance verification',
+    image: '/electrical-inspection.png',
   },
 ]
 
@@ -46,17 +40,17 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact" className="corporate-button corporate-button-green min-w-40 !font-medium !text-center">Request a quote</Link>
-              <a href="tel:+917721027474" className="corporate-button corporate-button-green min-w-40 !font-medium !text-center">Tap to call</a>
-              <Link href="/services" className="corporate-button corporate-button-green min-w-40 !font-medium !text-center">Our services</Link>
-              <Link href="/area-of-work" className="corporate-button corporate-button-green min-w-40 !font-medium !text-center">Areas we serve</Link>
+              <Link href="/contact" className="corporate-button corporate-button-green min-w-40 !font-medium !capitalize !text-base font-inter !text-center">Request a quote</Link>
+              <a href="tel:+917721027474" className="corporate-button corporate-button-green min-w-40 !font-medium !capitalize !text-base font-inter !text-center">Tap to call</a>
+              <Link href="/services" className="corporate-button corporate-button-green min-w-40 !font-medium !capitalize !text-base font-inter !text-center">Our services</Link>
+              <Link href="/area-of-work" className="corporate-button corporate-button-green min-w-40 !font-medium !capitalize !text-base font-inter !text-center">Areas we serve</Link>
             </div>
           </div>
         </section>
 
         <section className="bg-white px-5 py-16 md:px-10 md:py-24">
           <div className="mx-auto max-w-7xl">
-            <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">A trusted local electrical team</h2>
+            <h2 className="section-title-green text-[32px] !font-semibold">A trusted local electrical team</h2>
             <p className="mt-5 max-w-5xl text-justify text-[15px] leading-7 text-slate-600 md:text-base">
               Since 2001, Omkar Electricals has delivered safe, reliable electrical solutions for homes, businesses and major infrastructure projects. Our experienced team brings practical expertise, clear communication and a commitment to quality to every job.
               <strong className="text-slate-900"> We put our clients first and offer dependable advice you can trust.</strong>
@@ -65,31 +59,33 @@ export default function Home() {
         </section>
 
         <section className="bg-[#f7f7f7] px-5 py-10 md:px-8 md:py-16">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
             {services.map((service) => (
-              <article key={service.title} className="corporate-card grid grid-cols-1 overflow-hidden p-4 sm:grid-cols-[minmax(130px,0.9fr)_1.1fr] sm:p-5">
-                <img src={service.image} alt="" className="h-52 w-full rounded-md object-cover sm:h-full sm:min-h-44" />
-                <div className="flex flex-col items-start px-0 py-5 sm:pl-5 sm:pr-1 sm:py-2">
-                  <h3 className="section-title-green text-lg !font-semibold leading-6">{service.title}</h3>
-                  <p className="mt-3 text-left text-sm leading-6 text-slate-600">{service.description}</p>
-                  <Link href={service.link} className="mt-4 font-bold uppercase tracking-wide text-slate-800 underline decoration-[#8bc34a] underline-offset-4">{service.linkText}</Link>
+              <article key={service.title} className="corporate-card overflow-hidden">
+                <img src={service.image} alt="" className="aspect-[9/7] w-full object-cover" />
+                <div className="p-6">
+                  <h3 className="text-lg font-semibold leading-7 text-slate-950">{service.title}</h3>
+                  <p className="mt-4 text-base leading-7 text-slate-600">{service.description}</p>
                 </div>
               </article>
             ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <Link href="/services" className="corporate-button corporate-button-green inline-flex !font-medium !capitalize !text-base font-inter text-center">Explore our Services</Link>
           </div>
           <div className="mx-auto mt-12 max-w-7xl border-t border-slate-400/70" />
         </section>
 
         <section className="bg-[#333741] px-5 py-16 text-white md:px-10 md:py-20">
           <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
-            <h2 className="max-w-3xl text-3xl !font-semibold leading-tight md:text-4xl">No job is too big or small when Omkar Electricals comes to call.</h2>
-            <Link href="/contact" className="corporate-button corporate-button-green w-fit font-medium text-center capitalize">Talk to our team</Link>
+            <h2 className="max-w-3xl text-[32px] !font-semibold leading-tight">No job is too big or small when Omkar Electricals comes to call.</h2>
+            <Link href="/contact" className="corporate-button corporate-button-green w-fit !font-medium !capitalize !text-base font-inter text-center">Talk to our team</Link>
           </div>
         </section>
 
         <section className="bg-white px-5 py-16 text-center md:px-10 md:py-20">
           <div className="mx-auto max-w-7xl">
-            <h2 className="section-title-green text-4xl !font-semibold">Complete electrical solutions</h2>
+            <h2 className="section-title-green text-[32px] !font-semibold">Complete electrical solutions</h2>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-slate-600 md:text-base">
               From small repairs to complex installations, our team coordinates every detail to deliver safe and reliable electrical work.
             </p>
@@ -102,7 +98,7 @@ export default function Home() {
                 <div key={item.icon} className="flex flex-col items-center gap-3">
                   <span className="flex size-14 items-center justify-center rounded-full border-2 border-[#8bc34a] text-lg font-bold text-[#7eae41]">{item.icon}</span>
                   <h3 className="font-bold text-slate-800">{item.title}</h3>
-                  <p className="max-w-xs text-sm leading-6 text-slate-500">{item.text}</p>
+                  <p className="max-w-xs text-base leading-6 text-slate-800">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -117,7 +113,7 @@ export default function Home() {
               alt="Electrical work collage forming the words We Care, featuring technicians, electrical panels, a transformer, and data cabling."
               className="h-auto w-full rounded-md object-contain"
             />
-            <p className="mx-auto mt-8 max-w-4xl text-center text-base leading-7 text-slate-700 md:mt-10 md:text-lg md:leading-8">
+            <p className="mx-auto mt-8 max-w-4xl text-center text-base leading-7 text-slate-700 md:mt-10 md:leading-8">
               Delivering safe, efficient, and future ready electrical solutions for industrial, commercial, government, institutional and residential projects.
             </p>
           </div>
