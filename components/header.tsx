@@ -21,11 +21,11 @@ export function Header() {
       <nav className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8" aria-label="Main navigation">
         <Link href="/" className="relative z-10 shrink-0" aria-label="Omkar Electricals home">
           <img
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-mghMQh3UkbN1qw2uVUVzTBLRlanm4w.png"
-            alt=""
-            width={461}
-            height={401}
-            className="h-16 w-auto rounded-md object-contain"
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-qVnxllZo0KFlXzDp9GnHdY0CLXFQAc.png"
+            alt="Omkar Electricals — Powering your world"
+            width={240}
+            height={85}
+            className="h-16 w-auto object-contain"
           />
         </Link>
 
