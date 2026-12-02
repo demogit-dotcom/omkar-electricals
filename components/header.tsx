@@ -2,14 +2,88 @@
 
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { services } from '@/lib/services'
 
-const navLinks = [
+const leadingNavLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
-  { label: 'Services', href: '/services' },
-  { label: 'Careers', href: '/careers' },
 ]
+
+const trailingNavLinks = [{ label: 'Careers', href: '/careers' }]
+
+function ServicesDropdown() {
+  const [isOpen, setIsOpen] = useState(false)
+  const containerRef = useRef<HTMLLIElement>(null)
+  const menuId = useId()
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
+
+  return (
+    <li ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        className={`text-[17px] transition hover:text-[#8bc34a] ${isOpen ? 'text-[#8bc34a]' : 'text-white'}`}
+      >
+        Services
+      </button>
+
+      {isOpen && (
+        <div
+          id={menuId}
+          className="absolute left-0 top-full z-20 mt-3 w-[360px] rounded-lg bg-white py-4 text-[#1c1c2e] shadow-xl"
+        >
+          <ul className="flex flex-col">
+            <li>
+              <Link
+                href="/services"
+                onClick={() => setIsOpen(false)}
+                className="block px-6 py-2.5 text-[15px] font-semibold transition hover:text-[#8bc34a]"
+              >
+                All services
+              </Link>
+            </li>
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  onClick={() => setIsOpen(false)}
+                  className="block px-6 py-2.5 text-[15px] transition hover:text-[#8bc34a]"
+                >
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </li>
+  )
+}
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -23,7 +97,15 @@ export function Header() {
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
+          {leadingNavLinks.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="text-[17px] text-white transition hover:text-[#8bc34a]">
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <ServicesDropdown />
+          {trailingNavLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="text-[17px] text-white transition hover:text-[#8bc34a]">
                 {link.label}
@@ -54,7 +136,40 @@ export function Header() {
 
       {isOpen && (
         <ul id="mobile-menu" className="space-y-4 px-8 pb-6 md:hidden">
-          {navLinks.map((link) => (
+          {leadingNavLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="block text-white transition hover:text-[#8bc34a]"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/services"
+              onClick={() => setIsOpen(false)}
+              className="block text-white transition hover:text-[#8bc34a]"
+            >
+              Services
+            </Link>
+            <ul className="mt-3 space-y-3 border-l border-white/20 pl-4 text-[15px]">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    onClick={() => setIsOpen(false)}
+                    className="block text-white/85 transition hover:text-[#8bc34a]"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </li>
+          {trailingNavLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
