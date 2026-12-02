@@ -129,6 +129,20 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section className="bg-[#f7f7f7] px-5 py-12 md:px-10 md:py-16" aria-labelledby="we-care-heading">
+          <div className="mx-auto max-w-7xl">
+            <h2 id="we-care-heading" className="sr-only">We care</h2>
+            <img
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dRXoxaNXMH0c17I3pj08efmAVl84zX.png"
+              alt="Electrical work collage forming the words We Care, featuring technicians, electrical panels, a transformer, and data cabling."
+              className="h-auto w-full rounded-md object-contain"
+            />
+            <p className="mx-auto mt-8 max-w-4xl text-center text-base leading-7 text-slate-700 md:mt-10 md:text-lg md:leading-8">
+              Delivering safe, efficient, and future ready electrical solutions for industrial, commercial, government, institutional and residential projects.
+            </p>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
