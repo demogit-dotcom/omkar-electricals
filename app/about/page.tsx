@@ -58,12 +58,12 @@ export default function About() {
       <Header />
       <main>
         <section className="hero-image-waiting min-h-[570px] md:min-h-[720px]">
-          <div className="mx-auto flex min-h-[570px] max-w-7xl flex-col items-start px-5 pb-20 pt-20 text-white md:min-h-[720px] md:px-12 md:pb-28 md:pt-28">
-            <h1 className="max-w-3xl text-3xl font-semibold leading-tight md:text-[42px]">Locally owned, built on trust & experience</h1>
+          <div className="mx-auto flex min-h-[570px] max-w-7xl flex-col items-start px-5 pb-[10px] pt-20 text-white md:min-h-[720px] md:px-12 md:pb-[10px] md:pt-20">
+            <h1 className="max-w-3xl text-3xl font-semibold leading-tight md:text-[42px]">Who We Are?</h1>
             <p className="mt-6 max-w-5xl text-justify text-base leading-7 text-white/90 md:text-lg">
               Omkar Electricals is a Government-Licensed Electrical Contractor providing reliable and professional electrical solutions across Maharashtra. With over two decades of experience, we specialize in electrical installation, wiring, cable laying, maintenance, testing, commissioning, and turnkey electrical projects for residential, commercial, industrial, institutional, and government sectors. Our experienced team combines technical expertise, quality workmanship, and safety-focused practices to deliver dependable solutions tailored to every project&apos;s requirements.
             </p>
-            <Link href="/team" className="corporate-button corporate-button-green mt-16 min-w-52 text-center !font-medium !normal-case !text-base md:mt-28">Meet our team</Link>
+            <Link href="/team" className="corporate-button corporate-button-green mt-16 min-w-52 text-center !font-medium !normal-case !text-base md:mt-28">Meet Our Team</Link>
           </div>
         </section>
 

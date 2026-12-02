@@ -46,12 +46,6 @@ export function Footer() {
             <li><a href="tel:+917721027474">+91 77210 27474</a></li>
             <li><Link href="/contact">Visit our office</Link></li>
           </ul>
-          <h2 className="footer-heading mt-8">Stay connected</h2>
-          <div className="mt-4 flex gap-3" aria-label="Social media links">
-            <a href="https://www.facebook.com/" className="social-dot" aria-label="Facebook">f</a>
-            <a href="https://www.instagram.com/" className="social-dot" aria-label="Instagram">ig</a>
-            <a href="https://www.linkedin.com/" className="social-dot" aria-label="LinkedIn">in</a>
-          </div>
         </div>
       </div>
 
