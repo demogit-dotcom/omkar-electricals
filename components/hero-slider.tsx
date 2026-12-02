@@ -150,25 +150,18 @@ export function HeroSlider() {
     >
       {/* Slides Container - Only background images change */}
       <div className="relative h-full w-full">
-        {slides.map((slide, index) => (
-          <div
-            key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              index === currentSlide ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            {/* Background Image with Dark Overlay */}
-            <Image
-              src={slide.image}
-              alt={slide.alt}
-              fill
-              className="object-cover"
-              priority={index === 0}
-              unoptimized={true}
-            />
-            <div className="absolute inset-0 bg-black/50" />
-          </div>
-        ))}
+        <div className="absolute inset-0">
+          <Image
+            src={slides[currentSlide].image}
+            alt={slides[currentSlide].alt}
+            fill
+            priority={currentSlide === 0}
+            sizes="100vw"
+            quality={75}
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-black/50" />
+        </div>
       </div>
 
       {/* Static Content Overlay - Renders once and stays fixed */}
