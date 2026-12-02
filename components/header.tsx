@@ -4,113 +4,87 @@ import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Careers', href: '/careers' },
+]
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="bg-white border-b border-border">
-      {/* Main navigation */}
-      <nav className="px-4 font-inter" style={{ paddingTop: '5px', paddingBottom: '5px' }}>
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3">
-            <img src="/omkar-logo-new.png" alt="Omkar Electricals" className="h-14 w-auto" />
-          </Link>
+    <header className="relative z-10 bg-[#1c1c2e] font-inter text-white">
+      <nav aria-label="Main navigation" className="flex items-center justify-between px-8 py-3">
+        <Link href="/" className="flex items-baseline gap-2" aria-label="Omkar Electricals home">
+          <span className="text-4xl font-light tracking-tight">omkar</span>
+          <span className="text-base tracking-wider text-[#8bc34a]">Electricals</span>
+        </Link>
 
-          {/* Desktop menu */}
-          <div className="hidden md:flex items-center gap-14 font-normal">
-            <Link href="/" className="text-foreground hover:text-accent transition">
-              Home
-            </Link>
-            <Link href="/about" className="text-foreground hover:text-accent transition">
-              About us
-            </Link>
-            <div className="relative group">
-              <button className="text-foreground hover:text-accent transition">
-                Our Services
-              </button>
-              <div className="absolute left-0 mt-0 w-48 bg-white rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                <Link href="/services" className="block px-4 py-2 text-foreground hover:bg-background">
-                  All Services
-                </Link>
-              </div>
-            </div>
-            <Link href="/area-of-work" className="text-foreground hover:text-accent transition">
-              Area of Work
-            </Link>
-            <Link href="/careers" className="text-foreground hover:text-accent transition">
-              Careers
-            </Link>
-          </div>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
+        <ul className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="text-[17px] text-white transition hover:text-[#8bc34a]">
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li>
             <Link
               href="/contact"
-              className="bg-accent text-accent-foreground px-6 py-2 rounded font-normal hover:opacity-90 transition"
+              className="inline-block rounded bg-[#8bc34a] px-6 py-3 text-base tracking-wide text-white transition hover:opacity-90"
             >
-              Contact
+              Contact us today
             </Link>
-          </div>
+          </li>
+        </ul>
 
-          {/* Mobile menu button */}
-          <button
-            className="md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={22} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {/* Mobile menu */}
-        {isOpen && (
-          <div className="md:hidden mt-4 pb-4 space-y-2">
-            <Link
-              href="/"
-              className="block text-foreground hover:text-accent font-medium"
-              onClick={() => setIsOpen(false)}
-            >
-              Home
-            </Link>
-            <Link
-              href="/about"
-              className="block text-foreground hover:text-accent font-medium"
-              onClick={() => setIsOpen(false)}
-            >
-              About us
-            </Link>
-            <Link
-              href="/services"
-              className="block text-foreground hover:text-accent font-medium"
-              onClick={() => setIsOpen(false)}
-            >
-              Our Services
-            </Link>
-            <Link
-              href="/area-of-work"
-              className="block text-foreground hover:text-accent font-medium"
-              onClick={() => setIsOpen(false)}
-            >
-              Area of Work
-            </Link>
-            <Link
-              href="/careers"
-              className="block text-foreground hover:text-accent font-medium"
-              onClick={() => setIsOpen(false)}
-            >
-              Careers
-            </Link>
-            <Link
-              href="/contact"
-              className="block bg-accent text-accent-foreground px-4 py-2 rounded font-medium hover:opacity-90 transition w-full text-center"
-              onClick={() => setIsOpen(false)}
-            >
-              Get A Quote
-            </Link>
-          </div>
-        )}
+        <button
+          type="button"
+          className="md:hidden"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </nav>
+
+      {isOpen && (
+        <ul id="mobile-menu" className="space-y-4 px-8 pb-6 md:hidden">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="block text-white transition hover:text-[#8bc34a]"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="block rounded bg-[#8bc34a] px-6 py-3 text-center text-white transition hover:opacity-90"
+            >
+              Contact us today
+            </Link>
+          </li>
+        </ul>
+      )}
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1280 24"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute left-0 top-full h-6 w-full fill-[#1c1c2e]"
+      >
+        <path d="M0 0 Q640 48 1280 0 Z" />
+      </svg>
     </header>
   )
 }
