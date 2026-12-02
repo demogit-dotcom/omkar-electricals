@@ -24,11 +24,11 @@ export function Header() {
 
         <div className="hidden items-center gap-8 text-lg lg:flex">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="corporate-nav-link text-base">
+            <Link key={link.href} href={link.href} className="corporate-nav-link !text-base">
               {link.label}
             </Link>
           ))}
-          <Link href="/contact" className="corporate-button corporate-button-green text-base font-normal capitalize">
+          <Link href="/contact" className="corporate-button corporate-button-green !text-base !font-normal !normal-case">
             Contact us today
           </Link>
         </div>

@@ -67,17 +67,17 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact" className="corporate-button corporate-button-green min-w-40 font-medium text-center">Request a quote</Link>
-              <a href="tel:+917721027474" className="corporate-button corporate-button-green min-w-40 font-medium text-center">Tap to call</a>
-              <Link href="/services" className="corporate-button corporate-button-green min-w-40 font-medium text-center">Our services</Link>
-              <Link href="/area-of-work" className="corporate-button corporate-button-green min-w-40 font-medium text-center">Areas we serve</Link>
+              <Link href="/contact" className="corporate-button corporate-button-green min-w-40 !font-medium !text-center">Request a quote</Link>
+              <a href="tel:+917721027474" className="corporate-button corporate-button-green min-w-40 !font-medium !text-center">Tap to call</a>
+              <Link href="/services" className="corporate-button corporate-button-green min-w-40 !font-medium !text-center">Our services</Link>
+              <Link href="/area-of-work" className="corporate-button corporate-button-green min-w-40 !font-medium !text-center">Areas we serve</Link>
             </div>
           </div>
         </section>
 
         <section className="bg-white px-5 py-16 md:px-10 md:py-24">
           <div className="mx-auto max-w-[1440px]">
-            <h2 className="section-title-green text-2xl font-semibold md:text-3xl">A trusted local electrical team</h2>
+            <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">A trusted local electrical team</h2>
             <p className="mt-5 max-w-5xl text-justify text-[15px] leading-7 text-slate-600 md:text-base">
               Since 2001, Omkar Electricals has delivered safe, reliable electrical solutions for homes, businesses and major infrastructure projects. Our experienced team brings practical expertise, clear communication and a commitment to quality to every job.
               <strong className="text-slate-900"> We put our clients first and offer dependable advice you can trust.</strong>
@@ -91,7 +91,7 @@ export default function Home() {
               <article key={service.title} className="corporate-card grid grid-cols-1 overflow-hidden p-4 sm:grid-cols-[minmax(130px,0.9fr)_1.1fr] sm:p-5">
                 <img src={service.image} alt="" className="h-52 w-full rounded-md object-cover sm:h-full sm:min-h-44" />
                 <div className="flex flex-col items-start px-0 py-5 sm:pl-5 sm:pr-1 sm:py-2">
-                  <h3 className="section-title-green text-lg font-semibold leading-6">{service.title}</h3>
+                  <h3 className="section-title-green text-lg !font-semibold leading-6">{service.title}</h3>
                   <p className="mt-3 text-left text-sm leading-6 text-slate-600">{service.description}</p>
                   <Link href={service.link} className="mt-4 font-bold uppercase tracking-wide text-slate-800 underline decoration-[#8bc34a] underline-offset-4">{service.linkText}</Link>
                 </div>
@@ -103,14 +103,14 @@ export default function Home() {
 
         <section className="bg-[#333741] px-5 py-16 text-white md:px-10 md:py-20">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-8 md:flex-row md:items-center md:justify-between">
-            <h2 className="max-w-3xl text-3xl font-semibold leading-tight md:text-4xl">No job is too big or small when Omkar Electricals comes to call.</h2>
+            <h2 className="max-w-3xl text-3xl !font-semibold leading-tight md:text-4xl">No job is too big or small when Omkar Electricals comes to call.</h2>
             <Link href="/contact" className="corporate-button corporate-button-green w-fit font-medium text-center capitalize">Talk to our team</Link>
           </div>
         </section>
 
         <section className="bg-white px-5 py-16 text-center md:px-10 md:py-20">
           <div className="mx-auto max-w-[1000px]">
-            <h2 className="section-title-green text-4xl font-semibold">Complete electrical solutions</h2>
+            <h2 className="section-title-green text-4xl !font-semibold">Complete electrical solutions</h2>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-slate-600 md:text-base">
               From small repairs to complex installations, our team coordinates every detail to deliver safe and reliable electrical work.
             </p>
