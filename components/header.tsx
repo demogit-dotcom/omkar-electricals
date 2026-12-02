@@ -25,7 +25,7 @@ export function Header() {
             alt=""
             width={461}
             height={401}
-            className="h-16 w-auto object-contain"
+            className="h-16 w-auto rounded-md object-contain"
           />
         </Link>
 

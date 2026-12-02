@@ -78,13 +78,13 @@ export default function About() {
         </section>
 
         <section className="bg-[#f8f8f8] px-5 py-8 md:px-8 md:py-12">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
             {highlights.map((item) => (
-              <article key={item.title} className="corporate-card grid grid-cols-1 overflow-hidden p-4 sm:grid-cols-[minmax(135px,0.9fr)_1.1fr] sm:p-5">
-                <img src={item.image} alt="" className="h-52 w-full rounded-md object-cover sm:h-full sm:min-h-44" />
-                <div className="px-0 py-5 sm:pl-5 sm:py-2">
-                  <h3 className="section-title-green text-lg !font-semibold leading-6">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
+              <article key={item.title} className="corporate-card overflow-hidden">
+                <img src={item.image} alt="" className="aspect-[9/7] w-full object-cover" />
+                <div className="p-6">
+                  <h3 className="text-lg font-semibold leading-7 text-slate-950">{item.title}</h3>
+                  <p className="mt-4 text-base leading-7 text-slate-600">{item.text}</p>
                   <Link href={item.href} className="mt-4 inline-block font-bold normal-case tracking-wide text-slate-800 underline decoration-[#8bc34a] underline-offset-4">{item.link}</Link>
                 </div>
               </article>
