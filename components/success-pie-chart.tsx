@@ -84,7 +84,7 @@ export function SuccessPieChart() {
             outerRadius={120}
             paddingAngle={2}
             dataKey="value"
-            label={({ percentage }) => `${percentage}%`}
+            label={({ value }) => `${((Number(value) / total) * 100).toFixed(2)}%`}
             labelLine={true}
             animationBegin={0}
             animationDuration={1500}

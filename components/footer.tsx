@@ -1,58 +1,79 @@
-'use client'
-
 import Link from 'next/link'
-import { Share2, Users, MessageSquare } from 'lucide-react'
+
+const galleryImages = [
+  { src: '/electrical-panel-work.png', alt: 'Electrician working on a panel' },
+  { src: '/contractor-working.jpeg', alt: 'Electrical contractor at work' },
+  { src: '/electrical-inspection.png', alt: 'Electrical inspection' },
+  { src: '/circuit-breaker-install.png', alt: 'Circuit breaker installation' },
+  { src: '/electrical-work.png', alt: 'Electrical installation work' },
+]
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
-
   return (
-    <footer className="bg-foreground text-white">
-      {/* Main footer content */}
-      <div className="max-w-7xl mx-auto px-4 py-8 font-geist">
-        <div className="flex flex-col items-center text-center">
-          {/* Quick Links */}
-          <ul className="flex flex-wrap justify-center gap-8 md:gap-8 text-sm mb-6">
-            <li>
-              <Link href="/" className="text-gray-300 hover:text-accent transition">
-                Home
-              </Link>
-            </li>
-            <li className="hidden md:inline">|</li>
-            <li>
-              <Link href="/about" className="text-gray-300 hover:text-accent transition">
-                About Us
-              </Link>
-            </li>
-            <li className="hidden md:inline">|</li>
-            <li>
-              <Link href="/services" className="text-gray-300 hover:text-accent transition">
-                Services
-              </Link>
-            </li>
-            <li className="hidden md:inline">|</li>
-            <li>
-              <Link href="/area-of-work" className="text-gray-300 hover:text-accent transition">
-                Work
-              </Link>
-            </li>
-            <li className="hidden md:inline">|</li>
-            <li>
-              <Link href="/careers" className="text-gray-300 hover:text-accent transition">
-                Careers
-              </Link>
-            </li>
-            <li className="hidden md:inline">|</li>
-            <li>
-              <Link href="/contact" className="text-gray-300 hover:text-accent transition">
-                Contact
-              </Link>
-            </li>
-          </ul>
+    <footer className="corporate-footer">
+      <div className="footer-gallery" aria-label="Electrical project gallery">
+        {galleryImages.map((image) => (
+          <div key={image.src} className="footer-gallery-item">
+            <img src={image.src} alt={image.alt} />
+          </div>
+        ))}
+      </div>
 
-          {/* Copyright */}
-          <p className="text-gray-300 text-sm">© Omkar Electricals {currentYear}</p>
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_0.8fr] lg:px-8">
+        <div>
+          <Link href="/" className="footer-brand">Omkar Electricals</Link>
+          <p className="mt-5 max-w-xs text-sm leading-6 text-slate-300">
+            Reliable electrical services for residential, commercial, industrial, and government projects across Maharashtra since 2001.
+          </p>
+          <Link href="/about" className="corporate-button corporate-button-green mt-6 inline-flex">Learn more</Link>
         </div>
+
+        <div>
+          <h2 className="footer-heading">Services</h2>
+          <ul className="footer-link-list">
+            <li><Link href="/services/residential-wiring">Residential</Link></li>
+            <li><Link href="/services/commercial-installation">Commercial</Link></li>
+            <li><Link href="/services/industrial-electrical-work">Industrial</Link></li>
+            <li><Link href="/area-of-work">Area of work</Link></li>
+          </ul>
+          <h2 className="footer-heading mt-8">Our story</h2>
+          <ul className="footer-link-list">
+            <li><Link href="/about">About us</Link></li>
+            <li><Link href="/team">Our team</Link></li>
+            <li><Link href="/careers">Careers</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="footer-heading">Helpful links</h2>
+          <ul className="footer-link-list">
+            <li><Link href="/area-of-work">Project areas</Link></li>
+            <li><Link href="/services">All services</Link></li>
+            <li><Link href="/contact">Request a quote</Link></li>
+          </ul>
+          <h2 className="footer-heading mt-8">Licensed electrical contractors</h2>
+          <p className="mt-4 text-sm text-slate-300">Serving Maharashtra since 2001</p>
+        </div>
+
+        <div>
+          <h2 className="footer-heading">Contact</h2>
+          <ul className="footer-link-list">
+            <li><a href="https://wa.me/919209254245">WhatsApp our team</a></li>
+            <li><a href="tel:+917721027474">+91 77210 27474</a></li>
+            <li><Link href="/contact">Visit our office</Link></li>
+          </ul>
+          <h2 className="footer-heading mt-8">Stay connected</h2>
+          <div className="mt-4 flex gap-3" aria-label="Social media links">
+            <a href="https://www.facebook.com/" className="social-dot" aria-label="Facebook">f</a>
+            <a href="https://www.instagram.com/" className="social-dot" aria-label="Instagram">ig</a>
+            <a href="https://www.linkedin.com/" className="social-dot" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 border-t border-white/10 px-5 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <span>© Omkar Electricals {new Date().getFullYear()} · Government Licensed Electrical Contractor</span>
+        <Link href="/contact" className="footer-bottom-link">Contact and project enquiries</Link>
       </div>
     </footer>
   )

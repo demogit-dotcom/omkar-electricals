@@ -1,177 +1,132 @@
-'use client'
-
 import Link from 'next/link'
-import Image from 'next/image'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import { HeroSlider } from '@/components/hero-slider'
+
+const services = [
+  {
+    title: 'Qualified electricians',
+    description: 'Government-licensed electrical contractors delivering safe, dependable work across every project.',
+    image: '/electrical-panel-work.png',
+    link: '/services/residential-wiring',
+    linkText: 'Residential work',
+  },
+  {
+    title: 'Trusted and reliable advice',
+    description: 'Practical advice from an experienced team, from your first call through to project completion.',
+    image: '/electrician-hero.png',
+    link: '/contact',
+    linkText: 'Talk to our team',
+  },
+  {
+    title: 'Commercial solutions',
+    description: 'Electrical services for commercial buildings, industrial facilities, institutions and government.',
+    image: '/electrical-inspection.png',
+    link: '/services/commercial-installation',
+    linkText: 'Commercial work',
+  },
+  {
+    title: 'Lighting specialists',
+    description: 'Efficient lighting installation and upgrades designed around the way your site operates.',
+    image: '/contractor-working.jpeg',
+    link: '/services',
+    linkText: 'Explore services',
+  },
+  {
+    title: 'Emergency response',
+    description: 'Responsive electrical support to help diagnose faults and get essential systems running.',
+    image: '/circuit-breaker-install.png',
+    link: '/contact',
+    linkText: 'Contact us',
+  },
+  {
+    title: 'Safety focused',
+    description: 'Quality workmanship and careful compliance at every stage of your electrical project.',
+    image: '/electrical-work.png',
+    link: '/services/safety-compliance',
+    linkText: 'Safety services',
+  },
+]
 
 export default function Home() {
-  const handleBrochureDownload = async () => {
-    try {
-      const response = await fetch('https://blobs.vusercontent.net/blob/Omkar%20Electricals%20Brochure1_compressed-pLpry6tyhAYN0R7b5XYU7TTscEdytl.pdf')
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = 'Omkar_Electricals_Brochure.pdf'
-      document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      document.body.removeChild(a)
-    } catch (error) {
-      console.error('Failed to download brochure:', error)
-    }
-  }
   return (
     <>
       <Header />
       <main>
-        {/* Premium Hero Slider */}
-        <HeroSlider />
-
-        {/* About Section */}
-        <section className="py-16 md:py-24 px-4" style={{ backgroundColor: '#124fc6' }}>
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-              {/* Left text */}
-              <div className="font-geist">
-                <h2
-                  className="text-3xl md:text-4xl font-semibold mb-6 font-geist"
-                  style={{ color: 'rgb(255, 255, 255)', fontFamily: '"Manrope", sans-serif' }}
-                >
-                  <span style={{ color: '#e5e8ed' }}>Omkar</span> Electricals
-                </h2>
-                <p
-                  className="mb-4 leading-relaxed text-justify"
-                  style={{ color: 'rgb(255, 255, 255)', fontFamily: '"Geist", sans-serif' }}
-                >
-                  is one of the top Government License Electrical Contractor and Electrical Service Provider company headed by Mr. Anil Ambekar. The company has been in this field for carrying out extensively all types of electrification works. in Maharashtra since 2001 because we are happy to be connected with some of the most prestigious electrical projects in the state. With a group of highly skilled and knowledgeable experts who are on board and completely comprehend your needs. Electrical cable laying, concealed wiring, casing wiring, industrial wiring, residential wiring, turnkey electrical projects, maintenance and installation, among other electrical services, are just a few of the many electrical services we provide in Maharashtra.
-                </p>
-                <p
-                  className="leading-relaxed text-justify"
-                  style={{ color: '#ffffff' }}
-                >
-                  For any kind of property, electrical wiring is crucial. You cannot afford to be lax in this situation. To ensure that quality is never compromised, we take all necessary safety precautions. We are one of Maharashtra&apos;s most dependable electrical contractors because of this. Our network is incredibly robust and provides power services in Maharashtra that are unmatched. So don&apos;t hesitate to look for a contractor who handles jobs like cover wiring, industrial wiring, etc. You are already in the proper location. Maharashtra has a large number of electrical contractors, but we stand out from the crowd since we are superior to them.
-                </p>
-              </div>
-
-              {/* Right image */}
-              <div className="relative h-96 md:h-[500px] w-full rounded-lg overflow-hidden">
-                <Image
-                  src="/electrical-work.png"
-                  alt="Electrical panel installation work"
-                  fill
-                  className="object-cover"
-                />
-              </div>
+        <section className="hero-image-waiting min-h-[650px] md:min-h-[750px]">
+          <div className="mx-auto flex min-h-[650px] max-w-[1440px] flex-col justify-between px-5 pb-12 pt-20 text-white md:min-h-[750px] md:px-12 md:pb-16 md:pt-24">
+            <div className="max-w-5xl">
+              <p className="mb-5 text-sm font-semibold tracking-wide text-white/90 md:text-base">OMKAR ELECTRICALS · MAHARASHTRA</p>
+              <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl">
+                Your first call for a reliable local electrical contractor
+              </h1>
+              <p className="mt-6 max-w-3xl text-base leading-7 text-white/85 md:text-lg">
+                Omkar Electricals is your trusted electrical partner for residential, commercial, industrial and government projects across Maharashtra.
+              </p>
+              <p className="mt-3 text-2xl font-extrabold md:text-4xl">
+                Call our team on <a className="text-[#9bd05c] underline decoration-2 underline-offset-4" href="tel:+917721027474">+91 77210 27474</a>
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/contact" className="corporate-button corporate-button-green min-w-40">Request a quote</Link>
+              <a href="tel:+917721027474" className="corporate-button corporate-button-green min-w-40">Tap to call</a>
+              <Link href="/services" className="corporate-button corporate-button-green min-w-40">Our services</Link>
+              <Link href="/area-of-work" className="corporate-button corporate-button-green min-w-40">Areas we serve</Link>
             </div>
           </div>
         </section>
 
-        {/* Services Preview */}
-        <section className="bg-secondary px-4" style={{ paddingTop: '76px', paddingBottom: '96px' }}>
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-semibold text-center text-foreground mb-4" style={{ fontFamily: '"Manrope", sans-serif' }}>
-              Our Services
-            </h2>
-            <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto font-inter">
-              We provide comprehensive electrical services for residential, commercial, government and industrial projects.
+        <section className="bg-white px-5 py-16 md:px-10 md:py-24">
+          <div className="mx-auto max-w-[1440px]">
+            <h2 className="section-title-green text-2xl md:text-3xl">A trusted local electrical team</h2>
+            <p className="mt-5 max-w-5xl text-[15px] leading-7 text-slate-600 md:text-base">
+              Since 2001, Omkar Electricals has delivered safe, reliable electrical solutions for homes, businesses and major infrastructure projects. Our experienced team brings practical expertise, clear communication and a commitment to quality to every job.
+              <strong className="text-slate-900"> We put our clients first and offer dependable advice you can trust.</strong>
             </p>
+          </div>
+        </section>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 font-geist">
+        <section className="bg-[#f7f7f7] px-5 py-10 md:px-8 md:py-16">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {services.map((service) => (
+              <article key={service.title} className="corporate-card grid grid-cols-1 overflow-hidden p-4 sm:grid-cols-[minmax(130px,0.9fr)_1.1fr] sm:p-5">
+                <img src={service.image} alt="" className="h-52 w-full rounded-md object-cover sm:h-full sm:min-h-44" />
+                <div className="flex flex-col items-start px-0 py-5 sm:pl-5 sm:pr-1 sm:py-2">
+                  <h3 className="section-title-green text-lg leading-6">{service.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">{service.description}</p>
+                  <Link href={service.link} className="mt-4 font-bold uppercase tracking-wide text-slate-800 underline decoration-[#8bc34a] underline-offset-4">{service.linkText}</Link>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mx-auto mt-12 max-w-[1440px] border-t border-slate-400/70" />
+        </section>
+
+        <section className="bg-[#333741] px-5 py-16 text-white md:px-10 md:py-20">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-8 md:flex-row md:items-center md:justify-between">
+            <h2 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-4xl">No job is too big or small when Omkar Electricals comes to call.</h2>
+            <Link href="/contact" className="corporate-button corporate-button-green w-fit">Talk to our team</Link>
+          </div>
+        </section>
+
+        <section className="bg-white px-5 py-16 text-center md:px-10 md:py-20">
+          <div className="mx-auto max-w-[1000px]">
+            <h2 className="section-title-green text-2xl">Complete electrical solutions</h2>
+            <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-slate-600 md:text-base">
+              From small repairs to complex installations, our team coordinates every detail to deliver safe and reliable electrical work.
+            </p>
+            <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3">
               {[
-                {
-                  title: 'Electrical Panel Installation',
-                  description: 'Professional installation and maintenance of electrical distribution panels',
-                  image: '/electrical-panel-work.png',
-                },
-                {
-                  title: 'Circuit Breaker Installation',
-                  description: 'Expert circuit breaker and safety switch installation and maintenance',
-                  image: '/circuit-breaker-install.png',
-                },
-                {
-                  title: 'Inspection & Compliance',
-                  description: 'Comprehensive electrical system inspection and compliance verification',
-                  image: '/electrical-inspection.png',
-                },
-              ].map((service) => (
-                <div key={service.title} className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition">
-                  <div className="w-110 h-80 overflow-hidden">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-semibold text-foreground mb-3">{service.title}</h3>
-                    <p className="text-gray-600">{service.description}</p>
-                  </div>
+                { icon: '01', title: 'Plan', text: 'Clear recommendations, practical scope and a reliable quote.' },
+                { icon: '02', title: 'Deliver', text: 'Skilled contractors and careful coordination on site.' },
+                { icon: '03', title: 'Support', text: 'Responsive service to keep your systems working safely.' },
+              ].map((item) => (
+                <div key={item.icon} className="flex flex-col items-center gap-3">
+                  <span className="flex size-14 items-center justify-center rounded-full border-2 border-[#8bc34a] text-lg font-bold text-[#7eae41]">{item.icon}</span>
+                  <h3 className="font-bold text-slate-800">{item.title}</h3>
+                  <p className="max-w-xs text-sm leading-6 text-slate-500">{item.text}</p>
                 </div>
               ))}
             </div>
-
-            <div className="text-center">
-              <Link
-                href="/contact"
-                className="inline-block text-accent-foreground px-8 py-3 rounded font-medium hover:opacity-90 transition font-inter"
-                style={{ backgroundColor: 'rgb(18, 79, 198)' }}
-              >
-                Contact Now
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* We Care Section */}
-        <section className="px-4 bg-background" style={{ backgroundColor: '#ffffff', paddingTop: '26px', paddingBottom: '56px' }}>
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col items-center justify-center">
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2836%29-3EwS6qKeNkFBEJGkIG24XL4Rs7gmQK.png"
-                alt="We Care - Electrical services"
-                className="w-full max-w-4xl h-auto object-contain mb-8"
-              />
-              <p
-                className="text-center leading-relaxed"
-                style={{
-                  maxWidth: '900px',
-                  color: 'rgb(18, 79, 198)',
-                  fontFamily: '"Manrope", sans-serif',
-                  fontWeight: 600,
-                  fontSize: '19px',
-                  marginTop: '24px'
-                }}
-              >
-                Delivering safe, efficient, and future-ready electrical solutions for industrial, commercial, government, institutional, and residential projects.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="bg-foreground text-white py-16 md:py-20 px-4">
-          <div className="max-w-7xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-medium mb-6" style={{ fontSize: '30px', fontFamily: '"Manrope", sans-serif' }}>
-              Need Professional Electrical Services?
-            </h2>
-            <p className="text-gray-300 mb-8 text-lg max-w-2xl mx-auto font-geist">
-              Download our brochure to explore our electrical solutions, industry experience, and successful project portfolio.
-            </p>
-            <button
-              onClick={handleBrochureDownload}
-              className="inline-flex items-center gap-3 px-8 py-3 rounded font-medium hover:opacity-90 transition font-inter cursor-pointer text-white"
-              style={{ backgroundColor: '#e81717' }}
-            >
-              Download Brochure
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2820%29-O93XTCqx94FrgBLROhZZAeM2mTPMj7.png"
-                alt="Download icon"
-                style={{ width: '18px', height: '18px' }}
-              />
-            </button>
           </div>
         </section>
       </main>
