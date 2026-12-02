@@ -21,7 +21,7 @@ export function Footer() {
 
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_0.8fr] lg:px-8">
         <div>
-          <Link href="/" className="footer-brand">Omkar Electricals</Link>
+          <Link href="/" className="footer-brand font-medium">Omkar Electricals</Link>
           <p className="mt-5 max-w-xs text-sm leading-6 text-slate-300">
             Reliable electrical services for residential, commercial, industrial, and government projects across Maharashtra since 2001.
           </p>

@@ -19,16 +19,16 @@ export function Header() {
       <nav className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-6 px-5 py-3 md:px-8" aria-label="Main navigation">
         <Link href="/" className="relative z-10 flex shrink-0 items-baseline gap-2" aria-label="Omkar Electricals home">
           <span className="wordmark-main">omkar</span>
-          <span className="wordmark-accent">electricals</span>
+          <span className="wordmark-accent">Electricals</span>
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-8 text-lg lg:flex">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="corporate-nav-link">
+            <Link key={link.href} href={link.href} className="corporate-nav-link text-base">
               {link.label}
             </Link>
           ))}
-          <Link href="/contact" className="corporate-button corporate-button-green">
+          <Link href="/contact" className="corporate-button corporate-button-green text-base font-normal capitalize">
             Contact us today
           </Link>
         </div>
