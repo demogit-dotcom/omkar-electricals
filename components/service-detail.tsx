@@ -1,6 +1,4 @@
-import React from 'react'
-import Image from 'next/image'
-import { FeatureCards } from './feature-cards'
+import Link from 'next/link'
 
 interface ServiceDetailProps {
   title: string
@@ -8,8 +6,8 @@ interface ServiceDetailProps {
   description: string
   fullDescription: string
   features: string[]
+  whyChoose: string[]
   image: string
-  index?: number
 }
 
 export function ServiceDetail({
@@ -18,94 +16,58 @@ export function ServiceDetail({
   description,
   fullDescription,
   features,
+  whyChoose,
   image,
-  index = 0,
 }: ServiceDetailProps) {
-  const imageFirst = index % 2 !== 0
-
   return (
-    <section className="bg-background py-8 md:py-12 px-4">
-      <div className="max-w-7xl mx-auto">
-        {/* Mobile Layout - Flex column for proper reordering */}
-        <div className="md:hidden flex flex-col gap-8">
-          {/* Content - Title, Description, Image on mobile */}
-          <div className="space-y-6">
-            <p className="text-base text-foreground leading-relaxed font-geist">
-              {description}
-            </p>
-            <p className="text-base text-foreground leading-relaxed font-geist">
-              {fullDescription}
-            </p>
-          </div>
-
-          {/* Mobile Image - Appears after description */}
-          <div className="relative rounded-xl overflow-hidden shadow-lg flex items-center justify-center bg-gray-100">
-            <img
-              src={image}
-              alt={title}
-              className="w-full h-auto object-contain"
-            />
-          </div>
-
-          {/* Features - Using modern card layout */}
-          <div className="pt-2">
-            <FeatureCards features={features} />
-          </div>
-
-          {/* CTA Button */}
-          <div className="pt-4">
-            <a
-              href="/contact"
-              className="inline-block text-accent-foreground px-8 py-3 rounded-lg font-medium hover:opacity-90 transition font-inter"
-              style={{ backgroundColor: 'rgb(18, 79, 198)' }}
-            >
-              Request a Quote
-            </a>
-          </div>
+    <>
+      <section className="service-detail-hero" style={{ backgroundImage: `linear-gradient(90deg, rgb(18 19 35 / 78%), rgb(18 19 35 / 36%)), url("/contractor-working.jpeg")` }}>
+        <div className="mx-auto flex min-h-[310px] max-w-[1440px] flex-col items-start justify-center px-5 py-14 text-white md:px-10">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-white/80">Omkar Electricals · Maharashtra</p>
+          <h1 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">{title} you can rely on</h1>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-white/90 md:text-lg">{intro}</p>
+          <Link href="/contact" className="service-green-button mt-6">Get in touch</Link>
         </div>
+      </section>
 
-        {/* Desktop/Tablet Layout - Original grid layout */}
-        <div className={`hidden md:grid grid-cols-12 gap-8 md:gap-12 items-center ${imageFirst ? 'grid-flow-dense' : ''}`}>
-          {/* Image */}
-          <div className={`${imageFirst ? 'md:col-span-5' : 'md:col-start-8 md:col-span-5'} ${imageFirst ? 'order-1' : 'order-2'}`}>
-            <div className="relative rounded-xl overflow-hidden shadow-lg flex items-center justify-center bg-gray-100">
-              <img
-                src={image}
-                alt={title}
-                className="w-full h-auto object-contain"
-              />
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className={`${imageFirst ? 'md:col-span-7' : 'md:col-span-7'} ${imageFirst ? 'order-2' : 'order-1'}`}>
-            <div className="space-y-6">
-              <p className="text-base text-foreground leading-relaxed font-geist">
-                {description}
-              </p>
-              <p className="text-base text-foreground leading-relaxed font-geist">
-                {fullDescription}
-              </p>
-
-              {/* Features - Using modern card layout */}
-              <div className="pt-2">
-                <FeatureCards features={features} />
-              </div>
-
-              {/* CTA Button */}
-              <div className="pt-4">
-                <a
-                  href="/contact"
-                  className="inline-block text-accent-foreground px-8 py-3 rounded-lg font-medium hover:opacity-90 transition font-inter"
-                  style={{ backgroundColor: 'rgb(18, 79, 198)' }}
-                >
-                  Request a Quote
-                </a>
-              </div>
-            </div>
-          </div>
+      <section className="service-content-row mx-auto grid max-w-[1440px] gap-8 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:px-10 md:py-16">
+        <div>
+          <h2 className="text-xl font-semibold leading-7 text-[#76aa3d] md:max-w-sm">Need help with {title.toLowerCase()}?</h2>
+          <Link href="/contact" className="service-dark-button mt-6">Submit enquiry or book</Link>
         </div>
-      </div>
-    </section>
+        <div className="space-y-4 text-[15px] leading-6 text-slate-600 md:text-base">
+          <p>{description}</p>
+          <p>{fullDescription}</p>
+        </div>
+      </section>
+
+      <section className="service-content-row mx-auto grid max-w-[1440px] gap-8 border-t border-slate-400/70 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:px-10 md:py-20">
+        <div>
+          <h2 className="text-xl font-semibold leading-7 text-[#76aa3d] md:max-w-sm">Our {title.toLowerCase()} services</h2>
+          <p className="mt-4 max-w-sm text-sm leading-6 text-slate-600">Practical, safe and reliable work tailored to your property and project requirements.</p>
+        </div>
+        <ul className="service-feature-list self-center">
+          {features.map((feature) => <li key={feature}>{feature}</li>)}
+        </ul>
+      </section>
+
+      <section className="service-content-row mx-auto grid max-w-[1440px] gap-8 border-t border-slate-400/70 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:px-10 md:py-20">
+        <div>
+          <h2 className="text-xl font-semibold leading-7 text-[#76aa3d] md:max-w-sm">A qualified team focused on quality and safety</h2>
+          <p className="mt-4 max-w-sm text-sm leading-6 text-slate-600">From the initial assessment to final testing, our licensed team keeps your project clear and well coordinated.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {whyChoose.map((reason) => <p key={reason} className="border-l-2 border-[#8bc34a] pl-4 text-[15px] leading-6 text-slate-600">{reason}</p>)}
+        </div>
+      </section>
+
+      <section className="service-emergency-band px-5 py-12 text-white md:px-10 md:py-14">
+        <div className="mx-auto max-w-[1440px]">
+          <h2 className="text-2xl font-semibold md:text-3xl">Looking for a trusted electrical contractor?</h2>
+          <p className="mt-4 max-w-4xl leading-7 text-white/85">Talk with Omkar Electricals about {title.toLowerCase()} for your home, business or project. We will help you plan the right next step.</p>
+          <Link href="/contact" className="service-green-button mt-6">Request a quote</Link>
+        </div>
+      </section>
+    </>
   )
 }

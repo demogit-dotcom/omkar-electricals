@@ -1,7 +1,6 @@
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import { ServiceDetail } from '@/components/service-detail'
-import { SharedServiceSections } from '@/components/shared-service-sections'
+import Link from 'next/link'
 import { getPrimaryServices } from '@/lib/services-data'
 
 export const metadata = {
@@ -17,36 +16,43 @@ export default function Services() {
     <>
       <Header />
       <main>
-        {/* Hero Section */}
-        <section className="py-12 md:py-20 px-4" style={{ backgroundColor: 'rgb(18, 79, 198)', color: 'rgb(18, 79, 198)' }}>
-          <div className="max-w-7xl mx-auto">
-            <h1 className="text-3xl md:text-4xl font-semibold mb-6" style={{ color: 'rgb(255, 255, 255)', fontFamily: '"Manrope", sans-serif' }}>
-              All Electrical Services
-            </h1>
-            <p className="max-w-2xl font-geist" style={{ fontSize: '17px', color: 'rgb(255, 255, 255)', textAlign: 'justify' }}>
-              Omkar Electricals provides comprehensive electrical services for residential, commercial, governments, institutional and industrial projects. Our experienced team is equipped to handle any electrical challenge with expertise and professionalism.
-            </p>
+        <section className="service-detail-hero" style={{ backgroundImage: 'linear-gradient(90deg, rgb(18 19 35 / 78%), rgb(18 19 35 / 36%)), url("/contractor-working.jpeg")' }}>
+          <div className="mx-auto flex min-h-[310px] max-w-[1440px] flex-col items-start justify-center px-5 py-14 text-white md:px-10">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-white/80">Omkar Electricals · Maharashtra</p>
+            <h1 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">Electrical services built around your needs</h1>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-white/90 md:text-lg">Reliable electrical contracting for homes, businesses, industrial facilities and infrastructure projects.</p>
+            <Link href="/contact" className="service-green-button mt-6">Get in touch</Link>
           </div>
         </section>
 
-        {/* Premium Services Sections */}
-        <div>
-          {services.map((service, index) => (
-            <ServiceDetail
-              key={service.id}
-              title={service.title}
-              intro={service.intro}
-              description={service.description}
-              fullDescription={service.fullDescription}
-              features={service.features}
-              image={service.image}
-              index={index}
-            />
-          ))}
-        </div>
+        <section className="mx-auto max-w-[1440px] px-5 py-14 md:px-10 md:py-20">
+          <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
+            <h2 className="max-w-sm text-xl font-semibold leading-7 text-[#76aa3d]">Electrical expertise from first call to completion</h2>
+            <p className="text-[15px] leading-6 text-slate-600 md:text-base">Choose from our core electrical services below. Each project is supported by qualified contractors, careful planning and a strong commitment to safe, dependable workmanship.</p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <article key={service.id} className="overflow-hidden border border-slate-200 bg-white">
+                <img src={service.image} alt="" className="h-48 w-full object-cover" />
+                <div className="p-6">
+                  <h3 className="text-lg font-semibold text-[#76aa3d]">{service.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">{service.intro}</p>
+                  <Link href={`/services/${service.slug}`} className="mt-5 inline-flex font-semibold text-slate-900 underline decoration-[#8bc34a] underline-offset-4">Explore service</Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-        {/* Shared Sections (without additional services cards) */}
-        <SharedServiceSections showAdditionalServices={false} />
+        <section className="service-emergency-band px-5 py-12 text-white md:px-10 md:py-14">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold md:text-3xl">Ready to discuss your project?</h2>
+              <p className="mt-3 max-w-3xl text-white/85">Get practical advice and a tailored quote from our electrical team.</p>
+            </div>
+            <Link href="/contact" className="service-green-button w-fit">Request a quote</Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

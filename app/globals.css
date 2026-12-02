@@ -368,6 +368,65 @@ body {
   background: linear-gradient(115deg, #25364a 0%, #577084 47%, #203445 100%);
 }
 
+.service-detail-hero {
+  background-color: #171727;
+  background-position: center 44%;
+  background-size: cover;
+}
+
+.service-green-button,
+.service-dark-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.service-green-button {
+  background: var(--corporate-green);
+  color: white;
+}
+
+.service-green-button:hover {
+  background: var(--corporate-green-dark);
+  transform: translateY(-1px);
+}
+
+.service-dark-button {
+  background: #080808;
+  color: white;
+}
+
+.service-dark-button:hover {
+  background: #30323a;
+}
+
+.service-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-left: 1.25rem;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  list-style: disc;
+}
+
+.service-feature-list li::marker {
+  color: #171727;
+}
+
+.service-emergency-band {
+  background: #333741;
+}
+
 .hero-image-waiting::before {
   position: absolute;
   z-index: -1;
