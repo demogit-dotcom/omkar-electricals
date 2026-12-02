@@ -32,7 +32,7 @@ export default function TeamPage() {
       <Header />
       <main>
         <section className="hero-image-waiting min-h-[330px] md:min-h-[410px]">
-          <div className="mx-auto flex min-h-[330px] max-w-[1440px] flex-col justify-center px-5 pb-10 pt-16 text-white md:min-h-[410px] md:px-12">
+          <div className="mx-auto flex min-h-[330px] max-w-7xl flex-col justify-center px-5 pb-10 pt-16 text-white md:min-h-[410px] md:px-12">
             <p className="mb-3 font-bold uppercase tracking-[0.18em] text-[#9bd05c]">The people behind the work</p>
             <h1 className="max-w-4xl text-4xl font-extrabold leading-tight md:text-6xl">Experience and dedication, on every project</h1>
             <p className="mt-5 max-w-4xl text-base leading-7 text-white/90 md:text-lg">Our skilled electrical contractors and support team deliver reliable service with a focus on quality, safety and clear communication.</p>
@@ -40,7 +40,7 @@ export default function TeamPage() {
         </section>
 
         <section className="bg-white px-5 py-12 md:px-10 md:py-16">
-          <div className="mx-auto max-w-[1440px]">
+          <div className="mx-auto max-w-7xl">
             <article className="grid gap-6 border-b border-slate-400/80 pb-10 md:grid-cols-[180px_1fr] md:gap-8 md:pb-12">
               <div className="flex min-h-48 items-center justify-center rounded-md bg-[#e8eddf] text-5xl font-light tracking-tight text-[#171727]" aria-hidden="true">AA</div>
               <div>
@@ -63,7 +63,7 @@ export default function TeamPage() {
         </section>
 
         <section className="bg-[#333741] px-5 py-14 text-white md:px-10 md:py-16">
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-3xl font-extrabold md:text-4xl">Work with our team</h2>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-200 md:text-base">Tell us what you need and we&apos;ll connect you with the right electrical specialist.</p>

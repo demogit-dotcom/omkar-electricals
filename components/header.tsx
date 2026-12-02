@@ -18,7 +18,7 @@ export function Header() {
 
   return (
     <header className="corporate-header relative z-30">
-      <nav className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-6 px-5 py-3 md:px-8" aria-label="Main navigation">
+      <nav className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8" aria-label="Main navigation">
         <Link href="/" className="relative z-10 flex shrink-0 items-baseline gap-2" aria-label="Omkar Electricals home">
           <span className="wordmark-main">omkar</span>
           <span className="wordmark-accent">Electricals</span>
@@ -79,7 +79,7 @@ export function Header() {
 
       {isOpen && (
         <div className="absolute inset-x-0 top-full z-40 border-t border-white/10 bg-[#171727] px-5 py-5 shadow-xl lg:hidden">
-          <div className="mx-auto flex max-w-[1440px] flex-col items-stretch gap-1">
+          <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-1">
             {[...navLinks, { href: '/area-of-work', label: 'Area of Work' }].map((link) => link.label === 'Services' ? (
               <div key={link.href}>
                 <Link href={link.href} className="mobile-nav-link" onClick={() => setIsOpen(false)}>

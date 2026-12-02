@@ -58,7 +58,7 @@ export default function About() {
       <Header />
       <main>
         <section className="hero-image-waiting min-h-[570px] md:min-h-[720px]">
-          <div className="mx-auto flex min-h-[570px] max-w-[1440px] flex-col items-start px-5 pb-20 pt-20 text-white md:min-h-[720px] md:px-12 md:pb-28 md:pt-28">
+          <div className="mx-auto flex min-h-[570px] max-w-7xl flex-col items-start px-5 pb-20 pt-20 text-white md:min-h-[720px] md:px-12 md:pb-28 md:pt-28">
             <h1 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">Locally owned, built on trust and experience</h1>
             <p className="mt-6 max-w-5xl text-base leading-7 text-white/90 md:text-lg">
               Omkar Electricals has been delivering reliable electrical work since 2001. Our team supports homes, businesses and project partners with skilled service, thoughtful advice and a commitment to safety.
@@ -68,7 +68,7 @@ export default function About() {
         </section>
 
         <section className="bg-white px-5 py-12 md:px-10 md:py-16">
-          <div className="mx-auto max-w-[1440px]">
+          <div className="mx-auto max-w-7xl">
             <h2 className="section-title-green text-2xl md:text-3xl">A trusted electrical partner since 2001</h2>
             <p className="mt-5 max-w-6xl text-sm leading-7 text-slate-600 md:text-base">
               Founded by Anil Ambekar, Omkar Electricals is a government-licensed electrical contracting company serving clients across Maharashtra. Our experienced workforce delivers residential, commercial, industrial, institutional and government electrical projects with care and consistency.
@@ -78,7 +78,7 @@ export default function About() {
         </section>
 
         <section className="bg-[#f8f8f8] px-5 py-8 md:px-8 md:py-12">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {highlights.map((item) => (
               <article key={item.title} className="corporate-card grid grid-cols-1 overflow-hidden p-4 sm:grid-cols-[minmax(135px,0.9fr)_1.1fr] sm:p-5">
                 <img src={item.image} alt="" className="h-52 w-full rounded-md object-cover sm:h-full sm:min-h-44" />
@@ -90,11 +90,11 @@ export default function About() {
               </article>
             ))}
           </div>
-          <div className="mx-auto mt-12 max-w-[1440px] border-y border-slate-400/70 py-16 md:py-24" />
+          <div className="mx-auto mt-12 max-w-7xl border-y border-slate-400/70 py-16 md:py-24" />
         </section>
 
         <section className="bg-[#333741] px-5 py-16 text-white md:px-10 md:py-20">
-          <div className="mx-auto grid max-w-[1440px] gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-center">
+          <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-center">
             <h2 className="section-title-green text-3xl md:text-4xl">Talk to a local team you can trust</h2>
             <div>
               <p className="max-w-3xl text-sm leading-7 text-slate-200 md:text-base">We coordinate electrical services for homes and businesses across Maharashtra. Tell us about your project and we will help you plan the next step.</p>

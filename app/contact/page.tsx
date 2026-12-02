@@ -21,7 +21,7 @@ export default function Contact() {
       <Header />
       <main>
         <section className="hero-image-waiting min-h-[330px] md:min-h-[390px]">
-          <div className="mx-auto flex min-h-[330px] max-w-[1440px] flex-col justify-center px-5 pb-10 pt-16 text-white md:min-h-[390px] md:px-12">
+          <div className="mx-auto flex min-h-[330px] max-w-7xl flex-col justify-center px-5 pb-10 pt-16 text-white md:min-h-[390px] md:px-12">
             <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">Get in touch with our team</h1>
             <p className="mt-5 max-w-5xl text-base leading-7 text-white/90 md:text-lg">
               We&apos;re here to help with your electrical project. Talk to our team about your requirements and we&apos;ll help you find the right next step.
@@ -30,7 +30,7 @@ export default function Contact() {
         </section>
 
         <section className="bg-white px-5 py-12 md:px-10 md:py-16">
-          <div className="mx-auto grid max-w-[1440px] gap-12 md:grid-cols-2 md:gap-20">
+          <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:gap-20">
             <div>
               <h2 className="section-title-green text-2xl md:text-3xl">Have questions about your electrical needs?</h2>
               <p className="mt-7 text-xl font-extrabold text-slate-900 md:text-2xl">
@@ -62,7 +62,7 @@ export default function Contact() {
         </section>
 
         <section className="bg-white px-5 pb-12 md:px-8 md:pb-16">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-1 overflow-hidden border-t border-slate-300 pt-8 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-1 overflow-hidden border-t border-slate-300 pt-8 sm:grid-cols-3 lg:grid-cols-5">
             {projectImages.map((image) => (
               <div key={image.src} className="h-36 overflow-hidden sm:h-44 md:h-64">
                 <img src={image.src} alt={image.alt} className="h-full w-full object-cover" />

@@ -53,7 +53,7 @@ export default function Home() {
       <Header />
       <main>
         <section className="hero-image-waiting min-h-[650px] md:min-h-[750px]">
-          <div className="mx-auto flex min-h-[650px] max-w-[1440px] flex-col justify-between px-5 pb-12 pt-20 text-white md:min-h-[750px] md:px-12 md:pb-16 md:pt-24">
+          <div className="mx-auto flex min-h-[650px] max-w-7xl flex-col justify-between px-5 pb-12 pt-20 text-white md:min-h-[750px] md:px-12 md:pb-16 md:pt-24">
             <div className="max-w-5xl">
               <p className="mb-5 text-sm font-semibold tracking-wide text-white/90 md:text-base">Trusted Since 2001</p>
               <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">
@@ -76,7 +76,7 @@ export default function Home() {
         </section>
 
         <section className="bg-white px-5 py-16 md:px-10 md:py-24">
-          <div className="mx-auto max-w-[1440px]">
+          <div className="mx-auto max-w-7xl">
             <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">A trusted local electrical team</h2>
             <p className="mt-5 max-w-5xl text-justify text-[15px] leading-7 text-slate-600 md:text-base">
               Since 2001, Omkar Electricals has delivered safe, reliable electrical solutions for homes, businesses and major infrastructure projects. Our experienced team brings practical expertise, clear communication and a commitment to quality to every job.
@@ -86,7 +86,7 @@ export default function Home() {
         </section>
 
         <section className="bg-[#f7f7f7] px-5 py-10 md:px-8 md:py-16">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => (
               <article key={service.title} className="corporate-card grid grid-cols-1 overflow-hidden p-4 sm:grid-cols-[minmax(130px,0.9fr)_1.1fr] sm:p-5">
                 <img src={service.image} alt="" className="h-52 w-full rounded-md object-cover sm:h-full sm:min-h-44" />
@@ -98,18 +98,18 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="mx-auto mt-12 max-w-[1440px] border-t border-slate-400/70" />
+          <div className="mx-auto mt-12 max-w-7xl border-t border-slate-400/70" />
         </section>
 
         <section className="bg-[#333741] px-5 py-16 text-white md:px-10 md:py-20">
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <h2 className="max-w-3xl text-3xl !font-semibold leading-tight md:text-4xl">No job is too big or small when Omkar Electricals comes to call.</h2>
             <Link href="/contact" className="corporate-button corporate-button-green w-fit font-medium text-center capitalize">Talk to our team</Link>
           </div>
         </section>
 
         <section className="bg-white px-5 py-16 text-center md:px-10 md:py-20">
-          <div className="mx-auto max-w-[1000px]">
+          <div className="mx-auto max-w-7xl">
             <h2 className="section-title-green text-4xl !font-semibold">Complete electrical solutions</h2>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-slate-600 md:text-base">
               From small repairs to complex installations, our team coordinates every detail to deliver safe and reliable electrical work.

@@ -16,7 +16,7 @@ export default function AdditionalServices() {
       <Header />
       <main>
         <section className="service-detail-hero" style={{ backgroundImage: 'linear-gradient(90deg, rgb(18 19 35 / 78%), rgb(18 19 35 / 36%)), url("/electrical-inspection.png")' }}>
-          <div className="mx-auto flex min-h-[310px] max-w-[1440px] flex-col items-start justify-center px-5 py-14 text-white md:px-10">
+          <div className="mx-auto flex min-h-[310px] max-w-7xl flex-col items-start justify-center px-5 py-14 text-white md:px-10">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-white/80">Omkar Electricals · Maharashtra</p>
             <h1 className="max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">Specialist electrical services</h1>
             <p className="mt-4 max-w-3xl text-base leading-7 text-white/90 md:text-lg">Specialist safety, network and power-distribution services for residential, commercial and industrial projects.</p>
@@ -24,7 +24,7 @@ export default function AdditionalServices() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1440px] px-5 py-14 md:px-10 md:py-20">
+        <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
           <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
             <h2 className="max-w-sm text-xl font-semibold leading-7 text-[#76aa3d]">Specialist skills for essential systems</h2>
             <p className="text-[15px] leading-6 text-slate-600 md:text-base">Explore additional services delivered by our qualified electrical team. From protective systems to structured connectivity and cable infrastructure, we plan every job around safety, compliance and reliable operation.</p>
