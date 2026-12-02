@@ -19,13 +19,13 @@ export function Header() {
   return (
     <header className="corporate-header relative z-30">
       <nav className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8" aria-label="Main navigation">
-        <Link href="/" className="relative z-10 shrink-0 mix-blend-screen" aria-label="Omkar Electricals home">
+        <Link href="/" className="relative z-10 shrink-0" aria-label="Omkar Electricals home">
           <img
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-lrLsXoeTZ0wCenSPmMm8LTaZvL9SK0.png"
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-mghMQh3UkbN1qw2uVUVzTBLRlanm4w.png"
             alt=""
-            width={64}
-            height={64}
-            className="size-16 object-contain invert hue-rotate-180"
+            width={461}
+            height={401}
+            className="h-16 w-auto object-contain"
           />
         </Link>
 
