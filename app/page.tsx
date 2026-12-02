@@ -4,32 +4,11 @@ import { Footer } from '@/components/footer'
 
 const services = [
   {
-    title: 'Qualified electricians',
-    description: 'Government-licensed electrical contractors delivering safe, dependable work across every project.',
-    image: '/electrical-panel-work.png',
-    link: '/services/residential-wiring',
-    linkText: 'Residential work',
-  },
-  {
-    title: 'Trusted and reliable advice',
-    description: 'Practical advice from an experienced team, from your first call through to project completion.',
-    image: '/electrician-hero.png',
-    link: '/contact',
-    linkText: 'Talk to our team',
-  },
-  {
     title: 'Commercial solutions',
     description: 'Electrical services for commercial buildings, industrial facilities, institutions and government.',
     image: '/electrical-inspection.png',
     link: '/services/commercial-installation',
     linkText: 'Commercial work',
-  },
-  {
-    title: 'Lighting specialists',
-    description: 'Efficient lighting installation and upgrades designed around the way your site operates.',
-    image: '/contractor-working.jpeg',
-    link: '/services',
-    linkText: 'Explore services',
   },
   {
     title: 'Emergency response',
@@ -39,11 +18,11 @@ const services = [
     linkText: 'Contact us',
   },
   {
-    title: 'Safety focused',
-    description: 'Quality workmanship and careful compliance at every stage of your electrical project.',
-    image: '/electrical-work.png',
-    link: '/services/safety-compliance',
-    linkText: 'Safety services',
+    title: 'Qualified electricians',
+    description: 'Government-licensed electrical contractors delivering safe, dependable work across every project.',
+    image: '/electrical-panel-work.png',
+    link: '/services/residential-wiring',
+    linkText: 'Residential work',
   },
 ]
 
@@ -53,7 +32,7 @@ export default function Home() {
       <Header />
       <main>
         <section className="hero-image-waiting min-h-[650px] md:min-h-[750px]">
-          <div className="mx-auto flex min-h-[650px] max-w-7xl flex-col justify-between px-5 pb-12 pt-20 text-white md:min-h-[750px] md:px-12 md:pb-16 md:pt-24">
+          <div className="mx-auto flex min-h-[650px] max-w-7xl flex-col justify-start gap-8 px-5 pb-12 pt-20 text-white md:min-h-[750px] md:gap-12 md:px-12 md:pb-16 md:pt-24">
             <div className="max-w-5xl">
               <p className="mb-5 text-sm font-semibold tracking-wide text-white/90 md:text-base">Trusted Since 2001</p>
               <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">

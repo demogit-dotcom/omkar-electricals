@@ -1,24 +1,8 @@
 import Link from 'next/link'
 
-const galleryImages = [
-  { src: '/electrical-panel-work.png', alt: 'Electrician working on a panel' },
-  { src: '/contractor-working.jpeg', alt: 'Electrical contractor at work' },
-  { src: '/electrical-inspection.png', alt: 'Electrical inspection' },
-  { src: '/circuit-breaker-install.png', alt: 'Circuit breaker installation' },
-  { src: '/electrical-work.png', alt: 'Electrical installation work' },
-]
-
 export function Footer() {
   return (
     <footer className="corporate-footer">
-      <div className="footer-gallery" aria-label="Electrical project gallery">
-        {galleryImages.map((image) => (
-          <div key={image.src} className="footer-gallery-item">
-            <img src={image.src} alt={image.alt} />
-          </div>
-        ))}
-      </div>
-
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_0.8fr] lg:px-8">
         <div>
           <Link href="/" className="footer-brand !font-medium">Omkar Electricals</Link>
