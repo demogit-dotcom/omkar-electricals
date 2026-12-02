@@ -1,32 +1,41 @@
 import Link from 'next/link'
 
+const heroActions = [
+  { label: 'Request a quote', href: '/contact' },
+  { label: 'Tap to call', href: 'tel:+917721027474' },
+  { label: 'Our services', href: '/services' },
+  { label: 'Areas we serve', href: '/area-of-work' },
+]
+
 export function HeroSection() {
   return (
-    <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-[#4a5160] font-inter">
-      {/* Placeholder background until the hero photo is provided */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,#2b3140_0%,#4b5263_50%,#353b4b_100%)]"
-      />
-      <div className="mx-auto max-w-[1280px] px-10 pb-14 pt-20">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-200">
-          Omkar Electricals · Maharashtra
-        </p>
-        <h1
-          id="hero-heading"
-          className="mt-4 max-w-4xl text-4xl font-semibold leading-tight text-white md:text-[52px] md:leading-[1.15]"
-        >
-          Electrical services built around your needs
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-slate-600 via-slate-700 to-slate-900 text-white">
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-36 md:px-8 md:pb-32 md:pt-44">
+        <p className="mb-4 text-sm font-semibold text-slate-100 font-inter">Trusted Since 2001</p>
+        <h1 className="mb-6 max-w-3xl text-5xl font-bold leading-tight tracking-tight md:text-7xl font-geist">
+          Powering Your World
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-100">
-          Reliable electrical contracting for homes, businesses, industrial facilities and infrastructure projects.
+        <p className="mb-6 max-w-2xl text-lg leading-relaxed text-slate-200 font-inter">
+          Delivering reliable electrical contracting solutions across Maharashtra since 2001, serving residential,
+          commercial, industrial, government, and infrastructure sectors. With a strong focus on safety, quality
+          workmanship, technical expertise, and timely project execution, we power projects with dependable
+          electrical solutions built to last.
         </p>
-        <Link
-          href="/contact"
-          className="mt-8 inline-block rounded bg-[#8bc34a] px-8 py-3.5 text-sm font-medium uppercase tracking-wide text-white transition hover:opacity-90"
-        >
-          Get in touch
-        </Link>
+        <p className="mb-10 text-xl font-semibold text-[#8bc34a] font-geist">
+          Government License Electrical Contractors
+        </p>
+        <ul className="flex flex-wrap gap-3">
+          {heroActions.map((action) => (
+            <li key={action.label}>
+              <Link
+                href={action.href}
+                className="inline-block rounded bg-[#8bc34a] px-6 py-3 text-xs font-semibold uppercase tracking-wide text-white transition hover:opacity-90 font-inter"
+              >
+                {action.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
